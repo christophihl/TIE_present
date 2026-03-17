@@ -1,35 +1,58 @@
 /*-- scss:defaults --*/
 
-$font-family-monospace: 'PublicaSans';
-
-
+// TIE brand colors (aligned with TIE_website/theme/custom.scss)
+$tuhh_blue: #00C1D4;
+$text_blue: #005e73;
+$footer_blue: #006a81;
+$tuhh_orange: #FF7E15;
+$tuhh_green: #5AFFC5;
+$tuhh_purple: #7200FE;
+$tuhh_darkblue: #143BFF;
+$tuhh_brown: #A8968C;
+$tuhh_yellow: #FFDE36;
+$tuhh_red: #FF4F4F;
+$tuhh_pink: #FFAEA2;
+$tuhh_grey: #D0D0CE;
 
 // Base document colors
-$body-color: #484848 !default;
-$link-color: #00C1D4 !default;
+$body-color: $text_blue !default;
+$link-color: $tuhh_blue !default;
+$font-family-sans-serif: 'PublicaSans', Arial, sans-serif !default;
+$font-family-monospace: 'PublicaSans';
 
-// headings
+// Headings
 $presentation-heading-font: 'PublicaSans' !default;
-$presentation-heading-color: #005e73 !important;
+$presentation-heading-color: $text_blue;
+$presentation-heading-font-weight: 400;
 $h1-font-size: 1.8em !default;
 $h2-font-size: 1.6em !default;
 $h3-font-size: 1.3em !default;
 $h4-font-size: 1.0em !default;
 
 
-
 /* -- scss:mixins --*/
 
 /*-- scss:rules --*/
+
+// Font smoothing (per TIE website)
+.reveal {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Bold weight (per TUHH Typo3 convention)
+.reveal strong, .reveal b {
+  font-weight: 500;
+}
+
 /************************************
 ********** Headings - Line **********
 ************************************/
-h1 h1:not(#title-slide), h2
-{
-    border-bottom:1px solid $body-color;
-    width:100%;
-    float:left;
-    padding-bottom:3px;
+h1:not(.title), h2 {
+  border-bottom: 1px solid $body-color;
+  width: 100%;
+  float: left;
+  padding-bottom: 3px;
 }
 
 /********************************
@@ -37,17 +60,17 @@ h1 h1:not(#title-slide), h2
 ********************************/
 #title-slide {
   text-align: left;
-  background-position: right bottom; /*Positioning*/
+  background-position: right bottom;
   background-size: 10em auto;
-  background-repeat: no-repeat; /*Prevent showing multiple background images*/
+  background-repeat: no-repeat;
   background-image: url($tie-logo);
 }
 
 #title-slide .subtitle {
   font-size: 1em;
-  border-bottom:1px solid $body-color;
-  width:100%;
-  padding-bottom:1em;
+  border-bottom: 1px solid $body-color;
+  width: 100%;
+  padding-bottom: 1em;
   margin-bottom: 2.2rem;
 }
 
@@ -64,14 +87,14 @@ h1 h1:not(#title-slide), h2
   font-style: italic;
   font-size: 0.6em;
 }
-#title-slide .quarto-title-author-name, {
-  color: $link-color;
+#title-slide .quarto-title-author-name {
+  color: $tuhh_blue;
   margin-bottom: 0.3em;
 }
-#title-slide .quarto-title-affiliation,, {
+#title-slide .quarto-title-affiliation {
   margin: 0;
 }
-#title-slide .date { 
+#title-slide .date {
   margin-top: 0.3em;
   margin-bottom: 0;
 }
@@ -82,32 +105,32 @@ h1 h1:not(#title-slide), h2
 **********************************/
 .slide-number, .reveal.has-logo .slide-number {
   font-size: 0.35em !important;
-  padding:  5px 0px 0px 5px !important;
+  padding: 5px 0px 0px 5px !important;
   bottom: 18px !important;
   right: 18px !important;
   top: unset !important;
-  color: #00C1D4 !important;
+  color: $tuhh_blue !important;
 }
 
 /***************************
 ********** Footer **********
 ***************************/
 .reveal .footer {
-  color: #00C1D4;
+  color: $tuhh_blue;
   font-size: 0.35em !important;
 }
 
 /*************************
 ********** Logo **********
 *************************/
-@media (min-width:1025px){ // dont show on mobile
+@media (min-width: 1025px) {
   .menubar {
-   text-align: left;
-   background-position: right; /*Positioning*/
-   background-size: auto 80%;
-   background-origin: content-box; /*Padding of image*/
-   background-repeat: no-repeat; /*Prevent showing multiple background images*/
-   background-image: url($tie-logo);
+    text-align: left;
+    background-position: right;
+    background-size: auto 80%;
+    background-origin: content-box;
+    background-repeat: no-repeat;
+    background-image: url($tie-logo);
   }
 }
 
@@ -121,20 +144,19 @@ h1 h1:not(#title-slide), h2
   transition: -webkit-transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985);
   -o-transition: transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985);
   transition: transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985);
-  transition: transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985), 
+  transition: transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985),
   -webkit-transform 0.8s cubic-bezier(0.26, 0.86, 0.44, 0.985);
   -webkit-transform: translateY(200%);
   -ms-transform: translateY(200%);
   transform: translateY(200%);
-
 }
 
 /*SHOW*/
 body:not(.hide-menubar) .reveal.ready:not(.hide-menubar) .slide-number,
 body:not(.hide-menubar) .reveal.ready:not(.hide-menubar) .footer {
-    -webkit-transform: translateY(0);
-    -ms-transform: translateY(0);
-    transform: translateY(0);
+  -webkit-transform: translateY(0);
+  -ms-transform: translateY(0);
+  transform: translateY(0);
 }
 
 /***************************************************
@@ -143,8 +165,8 @@ body:not(.hide-menubar) .reveal.ready:not(.hide-menubar) .footer {
 .tippy-box {
   font-family: $font-family-sans-serif;
   background-color: $body-bg;
-  color: $link-color;
-  border: 0.1rem solid $link-color;
+  color: $tuhh_blue;
+  border: 0.1rem solid $tuhh_blue;
   .tippy-arrow {
     transform-style: preserve-3d;
 
@@ -155,7 +177,7 @@ body:not(.hide-menubar) .reveal.ready:not(.hide-menubar) .footer {
       transform: translateZ(-1px);
       border-left: 8px solid transparent;
       border-right: 8px solid transparent;
-      border-top: 8px solid $link-color;
+      border-top: 8px solid $tuhh_blue;
     }
   }
 }
@@ -165,9 +187,9 @@ body:not(.hide-menubar) .reveal.ready:not(.hide-menubar) .footer {
 }
 
 
-/*******
-WZ
-********/
+/***********************************
+********** Utility Classes **********
+************************************/
 .center-x {
   text-align: center;
 }
@@ -191,13 +213,100 @@ WZ
   width: auto;
 }
 
-
 .reveal code {
-    color: #00C1D4;
+  color: $tuhh_blue;
+}
+
+.source {
+  text-align: right;
+  font-size: 0.5em;
 }
 
 
-.source {
-    text-align: right;
-    font-size: 0.5em;
+/***********************************
+********** Callout Styles **********
+************************************/
+// Note (teal)
+.callout.callout-style-default {
+  border-left: solid $text_blue .3rem;
+  border-right: solid 1px $text_blue;
+  border-top: solid 1px $text_blue;
+  border-bottom: solid 1px $text_blue;
+}
+
+div.callout-note {
+  border-left-color: $tuhh_blue !important;
+}
+div.callout-note.callout-style-default .callout-title {
+  background-color: $text_blue;
+  color: white;
+}
+
+// Warning (orange)
+div.callout-warning {
+  border-left-color: $tuhh_orange !important;
+}
+div.callout-warning.callout-style-default .callout-title {
+  background-color: $tuhh_orange;
+  color: white;
+}
+
+// Tip (green)
+div.callout-tip {
+  border-left-color: $tuhh_green !important;
+}
+div.callout-tip.callout-style-default .callout-title {
+  background-color: $text_blue;
+  color: white;
+}
+
+// Important (purple)
+div.callout-important {
+  border-left-color: $tuhh_purple !important;
+}
+div.callout-important.callout-style-default .callout-title {
+  background-color: $tuhh_purple;
+  color: white;
+}
+
+// Caution (red)
+div.callout-caution {
+  border-left-color: $tuhh_red !important;
+}
+div.callout-caution.callout-style-default .callout-title {
+  background-color: $tuhh_red;
+  color: white;
+}
+
+
+/****************************************
+********** References Styling **********
+****************************************/
+#refs {
+  font-size: 0.6em;
+  line-height: 1.4;
+}
+#refs .csl-entry {
+  margin-bottom: 0.5em;
+}
+
+
+/************************************
+********** Footnote Styling **********
+************************************/
+.footnotes {
+  font-size: 0.5em;
+}
+
+
+/******************************
+********** Print PDF **********
+******************************/
+// Ensure footer/slide-number/menubar are visible in print-pdf mode
+// (they default to hidden via CSS transforms)
+.print-pdf .reveal .slide-number,
+.print-pdf .reveal .footer {
+  -webkit-transform: translateY(0) !important;
+  -ms-transform: translateY(0) !important;
+  transform: translateY(0) !important;
 }

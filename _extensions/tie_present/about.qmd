@@ -17,7 +17,7 @@
   </tr>
   <tr >
     <td class="row-bottom" style="vertical-align: baseline; width: 50%;">
-          <img src="https://raw.githubusercontent.com/christophihl/TIE_website/main/assets/images/logo.svg" style="vertical-align: middle; width: 60%; height: auto;" />
+          <img src="assets/logo.svg" style="vertical-align: middle; width: 60%; height: auto;" />
           <img src="author_pic.jpg" class="picture" style="vertical-align: middle; horizontal-align: right; width: 30%; height: auto;" />
     </td>
     <td class = "row-bottom" style = "vertical-align: middle; width = 50%">

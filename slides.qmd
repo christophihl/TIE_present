@@ -1,0 +1,266 @@
+<!-- Rename this file if you like (the Makefile auto-detects it). -->
+---
+title: "Your Presentation Title"
+subtitle: "Subtitle here"
+author:
+  - name: "First Author"
+    affiliations:
+      - name: "Hamburg University of Technology"
+        department: "Institute of Entrepreneurship"
+    orcid: "0000-0000-0000-0000"
+  - name: "Second Author"
+    affiliations:
+      - name: "Another University"
+date: today
+date-format: "dddd, D. MMMM YYYY"
+bibliography: references.bib
+format:
+  tie_present-revealjs:
+    width: 1600
+    height: 900
+    footer: "Your Topic | TUHH Institute of Entrepreneurship"
+closing-slide:
+  enabled: true
+  message: "Thank you for your attention!"
+  photo: author_pic.jpg
+  links:
+    website: "https://www.startupengineer.io/authors/ihl/"
+    linkedin: "christoph-ihl"
+    github: "christophihl"
+    twitter: "Ihluminate"
+---
+
+```{r}
+#| include: false
+source("_tie_setup.R")
+```
+
+
+# Introduction & Motivation {data-stack-name="Intro"}
+
+## Getting Up
+
+::: {.nonincremental}
+- Eat eggs
+- Drink coffee
+:::
+
+::: {.notes}
+These are speaker notes. Press **S** to open the speaker view.
+:::
+
+
+## Motivation
+
+::: {.incremental}
+- Two famous quotes from ancient Greeks:
+  - "I would rather discover one causal law than be King of Persia." `(Democritus)`
+  - "We do not have knowledge of a thing until we grasped its cause." `(Aristotle)`
+:::
+
+
+## Motivating Example
+
+| - **Reported by The New York Times in March 2019:**
+|       "When Google conducted a study recently to determine whether
+|       the company was underpaying women and minority groups, it found
+|       that men were paid less money than women for doing similar work."
+
+::: {.source}
+(Source: [https://www.nytimes.com/2019/03/04/technology/google-gender-pay-gap.html](https://www.nytimes.com/2019/03/04/technology/google-gender-pay-gap.html))
+:::
+
+
+
+# Theory & Hypotheses {data-stack-name="Theory"}
+
+## An Image
+
+![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*IgHTRb58L0KK89iqfJOj4Q.png){.r-stretch fig-align="center"}
+
+
+::: {.source}
+Source: [https://towardsdatascience.com](https://towardsdatascience.com/how-to-understand-the-world-of-causality-c698cdc9f27c) (2023).
+:::
+
+## Two-Column Layout
+
+A slide with columns
+
+:::: {.columns}
+
+::: {.column width="40%"}
+**Left column:**
+
+- Item one
+- Item two
+- Item three
+:::
+
+::: {.column width="60%"}
+**Right column:**
+
+The potential outcomes framework [@angrist2001] provides the foundation for modern causal inference. See also @cunningham2021 for a comprehensive treatment.
+:::
+
+::::
+
+
+## Callout Examples
+
+::: {.callout-note icon=false}
+## Note
+This is a **note** callout — great for definitions or key concepts.
+:::
+
+::: {.callout-warning icon=false}
+## Warning
+This is a **warning** callout — highlights potential pitfalls.
+:::
+
+::: {.callout-tip icon=false}
+## Tip
+This is a **tip** callout — practical advice for your audience.
+:::
+
+
+## More Callouts
+
+::: {.callout-important icon=false}
+## Hypothesis 1
+If it rains, the street is wet.
+:::
+
+::: {.callout-caution icon=false}
+## Caution
+Correlation does not imply causation!
+:::
+
+
+# Data & Methods {data-stack-name="Methods"}
+
+## Some Maths
+
+- Using assumptions 4 and 2, we obtain the following simplification:
+  - $\mathbb{E}[Y_i(1)] - \mathbb{E}[Y_i(0)] = \mathbb{E}[Y_i(1)|T_i=1] - \mathbb{E}[Y_i(0)|T_i=0] = \mathbb{E}[Y_i|T_i=1] - \mathbb{E}[Y_i|T_i=0]$
+- *ATE* is now ***identifiable*** in the sense that it can be computed from a **purely statistical quantity**.
+
+## Some More Maths
+
+Proof:
+
+\begin{align*}
+\tau = \mathbb{E}[\tau_i] &= \mathbb{E}[Y_i(1) - Y_i(0)] \\
+&= \mathbb{E}[Y_i(1)] - \mathbb{E}[Y_i(0)] \\
+& \text{(linearity of expectation)} \\
+&= \mathbb{E}_X [\mathbb{E}[Y_i(1) \mid X_i]] - \mathbb{E}_X [\mathbb{E}[Y_i(0) \mid X_i]] \\
+&\text{(law of iterated expectations)} \\
+&= \mathbb{E}_X [\mathbb{E}[Y_i(1) \mid T_i = 1, X_i]] - \mathbb{E}_X [\mathbb{E}[Y_i(0) \mid T_i = 0, X_i]] \\
+&\text{(unconfoundedness and positivity)} \\
+&= \mathbb{E}_X [\mathbb{E}[Y_i \mid T_i = 1, X_i]] - \mathbb{E}_X [\mathbb{E}[Y_i \mid T_i = 0, X_i]] \\
+&\text{(consistency)}
+\end{align*}
+
+
+## Example R Plot
+
+TIE ggplot2 theme with branded colors
+
+```{r}
+library(ggplot2)
+
+diamonds |>
+  ggplot(aes(x = clarity, y = carat, color = price)) +
+  geom_point(alpha = 0.5, position = "jitter")
+```
+
+## Example R Plot 2
+
+TIE ggplot2 theme with discrete palette
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+diamonds |>
+  mutate(cut = as.factor(as.character(cut))) |>
+  group_by(cut) |>
+  summarise(carat = mean(carat)) |>
+  ggplot(aes(x = cut, y = carat)) +
+  geom_col(aes(fill = cut))
+```
+
+
+## Example Python Plot
+
+A matplotlib example^[This requires a Python environment with matplotlib installed.]
+
+```{python}
+#| eval: false
+import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.linspace(0, 10, 100)
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x), color='#00C1D4', label='sin(x)')
+ax.plot(x, np.cos(x), color='#FF7E15', label='cos(x)')
+ax.set_title('Trigonometric Functions')
+ax.legend()
+plt.show()
+```
+
+
+# Results {data-stack-name="Results"}
+
+## Really Interesting
+
+::: {.panel-tabset}
+
+### **Main Results:**
+
+* Matching methods can reduce bias [@imbens2015]
+* Some more findings here
+
+### **Secondary Results:**
+
+* Additional robustness checks
+* Sensitivity analysis
+
+:::
+
+
+## Example Plot 3 {data-state="hide-menubar"}
+
+TIE ggplot2 theme — full-width (menubar hidden)
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+diamonds |>
+  mutate(cut = as.factor(as.character(cut))) |>
+  group_by(clarity) |>
+  summarise(carat = mean(carat)) |>
+  ggplot(aes(x = clarity, y = carat)) +
+  geom_point(aes(colour = carat), size = 3)
+```
+
+
+# Conclusion {data-stack-name="Conclusion"}
+
+## Summary
+
+- Key finding one
+- Key finding two
+- Future work: extend to panel data settings
+
+
+## References
+
+::: {#refs}
+:::
+
+
+## Appendix {visibility="uncounted"}
+
+This slide does not count toward the total slide number. Use `visibility="uncounted"` for appendix slides.

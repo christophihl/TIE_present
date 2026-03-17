@@ -1,3 +1,5 @@
+# NOTE: ggplot2 text uses #333333 (not #005e73) for readability on plot labels.
+# This is a deliberate divergence from the presentation body text color.
 theme_tie <- function(
     base_size = 11,
     base_family = "Poppins",

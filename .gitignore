@@ -1,8 +1,9 @@
-# Inout/Output files
+# Input/Output files
 docs/
 *.html
 /*.jpg
 *_files/
+*.pdf
 
 # R files
 .Rhistory
