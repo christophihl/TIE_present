@@ -55,6 +55,11 @@ h1:not(.title), h2 {
   padding-bottom: 3px;
 }
 
+/* Output of code chunks (tables) directly below a title: start under the floating title, not beside it */
+.reveal .slides section > .cell {
+  clear: both;
+}
+
 /********************************
 ********** Title Slide **********
 ********************************/
